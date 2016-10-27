@@ -18,3 +18,29 @@ sufficient given the low transfer clock speeds: a 2.2kOhm series
 resistor and a 3.3kOhm resistor to ground on the SPI MISO line can be 
 used to drop the output signal to 3V. This line can also be left 
 disconnected if no TALK commands will be used.
+
+### Device Setup for the ATtiny45
+
+PB0-PB2 are used for SPI communication. Tie PB0 to the SPI master MOSI 
+line, PB1 to the SPI master MISO line (using a voltage divider if 
+needed), and PB2 to the SPI master clock line. Also note the usual way 
+to connect an AVR to a programmer via the [ICSP 
+header](https://www.arduino.cc/en/Tutorial/ArduinoISP) if needed.
+
+PB3 is unused.
+
+PB4 is the ADB data connection.  This is high-impedance when not 
+transmitting, and low when asserting (transmitting). It can be directly 
+connected to the ADB data line (pin 1).  Some schematics recommend a 
+pull-up resistor connected between the data line and the 5V line, but 
+that is up to the implementer (TODO check this).
+
+PB5 is the reset line and should be attached high via the 4.7kOhm 
+resistor. This can also be connected to the programming header if 
+needed.
+
+In most cases the device should be fused as follows:
+
+* Low : 0xE1
+* High : 0xD5
+* Extended : 0xFF
