@@ -14,8 +14,8 @@ or at least good wire cutting/stripping skills.  How exactly you do this is up
 to you.  I personally took apart a Mini-Din 4 connector and soldered wires to the
 appropriate terminals.  You need to connect:
 
-ADB DATA -> Arduino pin 8
-ADB GROUND -> Arduino ground
+* ADB DATA -> Arduino pin 8
+* ADB GROUND -> Arduino ground
 
 That's it.  You can also connect the ADB power line (PSW) to pin 9 if you wish, as that
 may be supported in the future, but at the moment soft power is not implemented.
